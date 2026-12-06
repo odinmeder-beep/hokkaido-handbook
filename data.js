@@ -12,7 +12,7 @@ window.TRIP = {
     id: '27JH408JXA-T',
     url: 'https://travel.gounitravel.com/Detail?NormGroupID=ba1ebb11-3dd8-448e-93f9-303f0953b9f2&GroupID=27JH408JXA-T&Origin=LION',
     lionUrl: 'https://travel.liontravel.com/detail?GroupID=27JH408JXA-T',
-    facts: ['團號 27JH408JXA-T', '4/8～4/12', '集合 08:05 桃園機場', '星宇，飛新千歲', '大人 37,900', '訂金 10,000', '自費餐 1 餐', '行李含 23 公斤托運']
+    facts: ['團號 27JH408JXA-T', '4/8～4/12', '集合 08:05 桃園機場', '星宇，飛新千歲', '大人 36,700', '訂金 10,000', '自費餐 1 餐', '行李含 23 公斤托運']
   },
   cover: {
     color: { hex: '#5E6B84' },
@@ -29,7 +29,7 @@ window.TRIP = {
     bagUrl: 'https://www.starlux-airlines.com/zh-TW/check-in-fly/baggage-information/general'
   },
   price: {
-    adult: '37,900',
+    adult: '36,700',
     deposit: '10,000',
     single: '12,000',
     selfMeals: 1
@@ -46,19 +46,11 @@ window.TRIP = {
     '札幌 4 月平年仍可能下雪（月降雪約 6 公分），上旬有時會飄雪，雪融後路面濕滑。',
     '函館山上風大，行程有提醒要帶防寒衣帽。'
   ],
-  sakura: {
-    official: '櫻花（染井吉野）氣象廳平年：函館開花 4/28、滿開 5/2；札幌開花 5/1、滿開 5/6。',
-    recent: '近幾年偏早（2026 年函館、札幌都是 4/18 開花）。',
-    forecast: '有民間 2027 年預測（2026/11/10）：函館 4/19、札幌 4/22，這不是氣象廳正式預報，之後還會改。',
-    conclusion: '就算 2027 年偏早，4/8–4/12 仍多半在開花前。五稜郭常見花期更接近 5 月上旬。第 5 天的北海道神宮，平年也大約 4 月下旬到 5 月上旬，這一團趕上的機率不高。',
-    urls: [
-      'https://www.sapporotenki.jp/record/sap_rec04.html',
-      'https://nl-hokkaido.com/zh-cn/guides/hokkaido-in-april',
-      'https://www.sapporo.travel/spot/feature/spring/',
-      'https://www.jma-net.go.jp/sapporo/tenki/kansoku/seibutukisetu/life.html',
-      'https://qnew-news.net/tour-town/sakura-kaika.html'
-    ]
-  },
+  weatherUrls: [
+    'https://www.sapporotenki.jp/record/sap_rec04.html',
+    'https://nl-hokkaido.com/zh-cn/guides/hokkaido-in-april',
+    'https://www.sapporo.travel/spot/feature/spring/'
+  ],
 
   days: [
     {

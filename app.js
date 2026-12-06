@@ -115,7 +115,7 @@
         <a href="#stay"><span class="mono">Stay</span><span class="serif">住宿評價</span></a>
         <a href="#cost"><span class="mono">Cost</span><span class="serif">價格與費用</span></a>
         <a href="#tips/notes"><span class="mono">Notes</span><span class="serif">注意事項</span></a>
-        <a href="#tips/wx"><span class="mono">Weather</span><span class="serif">天氣與櫻花</span></a>
+        <a href="#tips/wx"><span class="mono">Weather</span><span class="serif">天氣</span></a>
         <a href="#tips/gift"><span class="mono">Souvenirs</span><span class="serif">伴手禮</span></a>
         <a href="#tips/saved"><span class="mono">Saved</span><span class="serif">北海道收藏</span></a>
       </div>
@@ -320,11 +320,11 @@
     const giftLinks = g => (g.links || []).map(l => outLink(l.u, l.t)).join(' ');
     $('#v-tips').innerHTML = `
       <header class="page-h" style="--c:#B94135"><span class="bar"></span>
-        <div><h1 class="serif">錦囊</h1><p>注意事項、天氣與櫻花、伴手禮和收藏。</p></div>
+        <div><h1 class="serif">錦囊</h1><p>注意事項、天氣、伴手禮和收藏。</p></div>
       </header>
       <nav class="subnav" aria-label="錦囊分節">
         <a href="#tips/notes">注意事項</a>
-        <a href="#tips/wx">天氣與櫻花</a>
+        <a href="#tips/wx">天氣</a>
         <a href="#tips/gift">伴手禮</a>
         <a href="#tips/saved">收藏</a>
         <a href="#tips/src">來源</a>
@@ -338,16 +338,12 @@
       </div>
 
       <div id="sec-wx" class="anchor">
-        <div class="sect-h"><h2 class="serif">4 月天氣與櫻花</h2><span class="mono">april</span></div>
+        <div class="sect-h"><h2 class="serif">4 月天氣</h2><span class="mono">april</span></div>
         <div class="wx-grid">${T.climate.map(climateCard).join('')}</div>
         <p class="src-note">${esc(T.climateNote)}</p>
         <div class="card">
           ${T.weatherNotes.map(s => `<p>${esc(s)}</p>`).join('')}
-          <p>${esc(T.sakura.official)}</p>
-          <p>${esc(T.sakura.recent)}</p>
-          <p>${esc(T.sakura.forecast)}</p>
-          <p>${esc(T.sakura.conclusion)}</p>
-          <div class="links-row" style="margin-top:10px">${T.sakura.urls.map((u, i) => outLink(u, '來源 ' + (i + 1))).join(' ')}</div>
+          <div class="links-row" style="margin-top:10px">${(T.weatherUrls || []).map((u, i) => outLink(u, '來源 ' + (i + 1))).join(' ')}</div>
         </div>
       </div>
 
@@ -409,7 +405,7 @@
   function fontURLs() {
     const uniq = s => [...new Set(s)].filter(ch => ch.trim()).sort().join('');
     const textOf = sel => $$(sel).map(e => e.textContent).join('');
-    const extra = '旅程平安結束距離桃園機場集合快速前往住宿評價價格與費用注意事項天氣與櫻花伴手禮北海道收藏來源候選飯店或同級保證保證入住無住宿用地日文名在地圖搜尋在地圖上看';
+    const extra = '旅程平安結束距離桃園機場集合快速前往住宿評價價格與費用注意事項天氣伴手禮北海道收藏來源候選飯店或同級保證保證入住無住宿用地日文名在地圖搜尋在地圖上看';
     const serif = uniq((textOf('.serif') + T.days.map(d => d.title.join('') + d.route).join('') + extra).replace(/\d/g, '')) + '0123456789';
     const kai = uniq(textOf('.kai') + T.days.map(d => d.city + cnDate(d.date)).join('') + '北海道五日行旅');
     const gf = (family, text) => `https://fonts.googleapis.com/css2?family=${family}&text=${encodeURIComponent(text)}&display=swap`;
