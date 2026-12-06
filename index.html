@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<script>
+/* GitHub Pages 子路徑：沒有結尾 / 時，相對路徑會指到網站根目錄而失效 */
+(function () {
+  var p = location.pathname;
+  if (!p.endsWith('/') && !/\.[a-zA-Z0-9]+$/.test(p)) {
+    location.replace(p + '/' + location.search + location.hash);
+  }
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3E7CC">
+<title>北海道・五日行旅</title>
+<meta name="description" content="2027/4/8–4/12 星宇北海道跟團手冊：行程、住宿、費用、注意事項、伴手禮與收藏，可離線使用。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="北海道五日">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/img/hero.webp">
+<link rel="stylesheet" href="styles.css">
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div id="app">
+  <main id="views">
+    <section id="v-home" class="view" aria-label="封面"></section>
+    <section id="v-days" class="view" aria-label="行程" hidden></section>
+    <section id="v-stay" class="view" aria-label="住宿" hidden></section>
+    <section id="v-cost" class="view" aria-label="費用" hidden></section>
+    <section id="v-tips" class="view" aria-label="錦囊" hidden></section>
+  </main>
+  <nav class="tabbar" aria-label="主選單">
+    <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5 9 9l3.5 5 2.5-3.5 6.5 9z"/><circle cx="17.5" cy="5.5" r="2"/></svg><span>封面</span></a>
+    <a href="#day" data-tab="days"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M10 3v18M15 3v18M20 3v18"/></svg><span>行程</span></a>
+    <a href="#stay" data-tab="stay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM8 11V8a4 4 0 0 1 8 0v3"/><path d="M4 15h16"/></svg><span>住宿</span></a>
+    <a href="#cost" data-tab="cost"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.2h3.6a1.8 1.8 0 0 1 0 3.6H9.5h3.8a1.8 1.8 0 0 1 0 3.6H9.2"/></svg><span>費用</span></a>
+    <a href="#tips" data-tab="tips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h10l2 2v16H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>錦囊</span></a>
+  </nav>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+</body>
+</html>
