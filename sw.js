@@ -1,4 +1,4 @@
-const VERSION = 'hkh-2';
+const VERSION = 'hkh-3';
 const ASSETS = [
   './',
   './index.html',

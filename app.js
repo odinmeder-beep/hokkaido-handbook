@@ -118,6 +118,7 @@
         <a href="#tips/wx"><span class="mono">Weather</span><span class="serif">天氣</span></a>
         <a href="#tips/gift"><span class="mono">Souvenirs</span><span class="serif">伴手禮</span></a>
         <a href="#tips/saved"><span class="mono">Saved</span><span class="serif">北海道收藏</span></a>
+        <a href="#tips/tax"><span class="mono">Tax</span><span class="serif">日本退稅新制</span></a>
       </div>
       <div class="card install" id="install" hidden></div>`;
     renderStatus();
@@ -317,16 +318,24 @@
       if (!last || last.cat !== s.cat) byCat.push({ cat: s.cat, items: [s] });
       else last.items.push(s);
     });
+    const savedCard = s => `<article class="saved">
+            <h3 class="serif">${outLink(s.url, s.title)}</h3>
+            <p class="meta">${esc(s.platform)}・${esc(s.kind)}・${esc(s.tag)}・收藏 ${esc(s.savedAt)}${s.added ? `<span class="new-tag">${esc(s.added)} 新增</span>` : ''}</p>
+            <p>${esc(s.summary)}</p>
+            ${s.note ? `<p class="item-note"><b>補充</b>${esc(s.note)}</p>` : ''}
+            ${s.check ? `<p class="item-note check"><b>官方核對</b>${esc(s.check)}</p>` : ''}
+          </article>`;
     const giftLinks = g => (g.links || []).map(l => outLink(l.u, l.t)).join(' ');
     $('#v-tips').innerHTML = `
       <header class="page-h" style="--c:#B94135"><span class="bar"></span>
-        <div><h1 class="serif">錦囊</h1><p>注意事項、天氣、伴手禮和收藏。</p></div>
+        <div><h1 class="serif">錦囊</h1><p>注意事項、天氣、伴手禮、收藏和退稅新制。</p></div>
       </header>
       <nav class="subnav" aria-label="錦囊分節">
         <a href="#tips/notes">注意事項</a>
         <a href="#tips/wx">天氣</a>
         <a href="#tips/gift">伴手禮</a>
         <a href="#tips/saved">收藏</a>
+        <a href="#tips/tax">退稅</a>
         <a href="#tips/src">來源</a>
       </nav>
 
@@ -364,19 +373,29 @@
         <p class="src-note">${esc(T.giftClassicsIntro)}</p>
         ${T.giftClassics.map(g => `<article class="gift"><h3 class="serif">${esc(g.name)}</h3><p>${esc(g.note)}</p></article>`).join('')}
         <div class="card"><div class="links-row">${T.giftSources.map(s => outLink(s.u, s.t)).join(' ')}</div></div>
+        <div class="sect-h"><h2 class="serif">${esc(T.giftOwnTitle)}</h2><span class="mono">own</span></div>
+        ${T.giftOwn.map(g => `<article class="gift"><h3 class="serif">${esc(g.name)}</h3><p>${esc(g.note)}</p><div class="links-row"><a class="link" href="#tips/saved">看收藏裡的貼文</a></div></article>`).join('')}
       </div>
 
       <div id="sec-saved" class="anchor">
-        <div class="sect-h"><h2 class="serif">北海道收藏</h2><span class="mono">10 items</span></div>
+        <div class="sect-h"><h2 class="serif">北海道收藏</h2><span class="mono">${T.saved.length} items</span></div>
         <p class="src-note">${esc(T.savedIntro)}</p>
         ${byCat.map(g => `
           <div class="sect-h"><h2 class="serif">${esc(g.cat)}</h2><span class="mono">${g.items.length}</span></div>
-          ${g.items.map(s => `<article class="saved">
-            <h3 class="serif">${outLink(s.url, s.title)}</h3>
-            <p class="meta">${esc(s.platform)}・${esc(s.kind)}・${esc(s.tag)}・收藏 ${esc(s.savedAt)}</p>
-            <p>${esc(s.summary)}</p>
-          </article>`).join('')}
+          ${g.items.map(savedCard).join('')}
         `).join('')}
+      </div>
+
+      <div id="sec-tax" class="anchor">
+        <div class="sect-h"><h2 class="serif">日本退稅新制</h2><span class="mono">tax refund</span></div>
+        <p class="src-note">${esc(T.taxIntro)}</p>
+        <div class="card">
+          <p class="lbl">官方核對</p>
+          <ul class="exc">${T.taxOfficial.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+          <div class="links-row" style="margin-top:10px">${T.taxSources.map(s => outLink(s.u, s.t)).join(' ')}</div>
+        </div>
+        <div class="sect-h"><h2 class="serif">4 則社群貼文</h2><span class="mono">${T.taxPosts.length}</span></div>
+        ${T.taxPosts.map(savedCard).join('')}
       </div>
 
       <div id="sec-src" class="anchor">
@@ -405,7 +424,7 @@
   function fontURLs() {
     const uniq = s => [...new Set(s)].filter(ch => ch.trim()).sort().join('');
     const textOf = sel => $$(sel).map(e => e.textContent).join('');
-    const extra = '旅程平安結束距離桃園機場集合快速前往住宿評價價格與費用注意事項天氣伴手禮北海道收藏來源候選飯店或同級保證保證入住無住宿用地日文名在地圖搜尋在地圖上看';
+    const extra = '旅程平安結束距離桃園機場集合快速前往住宿評價價格與費用注意事項天氣伴手禮北海道收藏日本退稅新制官方核對貼文說法補充來源候選飯店或同級保證保證入住無住宿用地日文名在地圖搜尋在地圖上看';
     const serif = uniq((textOf('.serif') + T.days.map(d => d.title.join('') + d.route).join('') + extra).replace(/\d/g, '')) + '0123456789';
     const kai = uniq(textOf('.kai') + T.days.map(d => d.city + cnDate(d.date)).join('') + '北海道五日行旅');
     const gf = (family, text) => `https://fonts.googleapis.com/css2?family=${family}&text=${encodeURIComponent(text)}&display=swap`;
@@ -428,7 +447,7 @@
 
   /* ================= 路由與事件 ================= */
   const VIEWS = ['home', 'days', 'stay', 'cost', 'tips'];
-  const TIP_SEC = { notes: 'sec-notes', wx: 'sec-wx', gift: 'sec-gift', saved: 'sec-saved', src: 'sec-src' };
+  const TIP_SEC = { notes: 'sec-notes', wx: 'sec-wx', gift: 'sec-gift', saved: 'sec-saved', tax: 'sec-tax', src: 'sec-src' };
 
   function route() {
     const [v, arg] = (location.hash.slice(1) || 'home').split('/');

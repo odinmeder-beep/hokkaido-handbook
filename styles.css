@@ -398,6 +398,10 @@ button { cursor: pointer; }
 .gift, .saved { margin: 0 var(--gut) 12px; background: var(--paper-hi); border-radius: var(--r); padding: 14px 16px 12px; box-shadow: var(--sheet); }
 .gift h3, .saved h3 { margin: 0 0 6px; font-size: 16px; line-height: 1.45; }
 .gift p, .saved p { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-2); }
+.item-note { padding: 8px 10px; border-radius: 9px; background: var(--paper); box-shadow: inset 3px 0 0 var(--mushan); font-size: 12.5px !important; line-height: 1.65; }
+.item-note b { display: block; font: 300 10.5px/1.4 var(--mono); letter-spacing: .2em; color: var(--muted); margin-bottom: 2px; }
+.item-note.check { box-shadow: inset 3px 0 0 var(--shilv); }
+.new-tag { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 99px; background: var(--zhizi); color: var(--ink); font-size: 10.5px; line-height: 1.7; }
 .meta { margin: 0 0 8px; font-size: 12px; color: var(--muted); }
 .skip-list { margin: 0; padding-left: 1.2em; color: var(--ink-2); font-size: 14px; }
 .skip-list li { margin: 4px 0; }
